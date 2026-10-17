@@ -1,45 +1,55 @@
-# [Project name]
+# Book Store Management System
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A bookstore application for customers and administrators, built with plain HTML/CSS, Core Java, Java's built-in HTTP server, JDBC, and MySQL.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Start the **Book Store Management** workflow to compile and run `book-store-management/`.
+- Local command: `cd book-store-management && mvn -q compile exec:java`.
+- Required environment: `DB_URL`, `DB_USER`, and `DB_PASSWORD` for a MySQL-compatible server.
+- Apply `book-store-management/database/schema.sql` and then `sample_data.sql` before using persisted features.
+- The Java app defaults to port 8080 and respects `PORT`.
+- The starter API server and canvas remain separate workspace infrastructure; do not route the bookstore through them.
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: HTML5 and CSS3 only
+- Backend: Core Java, `com.sun.net.httpserver.HttpServer`, JDBC
+- Database: MySQL via MySQL Connector/J
+- Build: Maven
+- No JavaScript frontend, backend framework, servlet, ORM, or alternate database
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `book-store-management/src/main/java/com/bookstore/` — application entry point and Java packages
+- `book-store-management/src/main/java/com/bookstore/dao/` — JDBC persistence
+- `book-store-management/src/main/java/com/bookstore/service/` — business validation and checkout rules
+- `book-store-management/src/main/java/com/bookstore/handler/` — HTTP routes and HTML responses
+- `book-store-management/src/main/resources/static/css/style.css` — responsive storefront styling
+- `book-store-management/database/` — MySQL schema and optional demo seed data
+- `book-store-management/README.md` — database setup, demo accounts, and run/test instructions
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Keep the user's specified stack: HTML/CSS + Core Java `HttpServer` + JDBC + MySQL.
+- Storefront and admin data must come from MySQL; the app does not use mock catalog data or fall back to PostgreSQL/SQLite.
+- Checkout is a single JDBC transaction that locks/checks stock, creates order/payment rows, decreases inventory, and clears the cart.
+- Demo payment methods are simulated; no gateway or card details are involved.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Customers can create accounts, browse/search/filter books, manage a cart, place simulated-payment orders, and view order history.
+- Administrators can manage books and categories, inspect stock/customers/orders/sales, and change order status.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Do not change the requested technology stack for this bookstore.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Replit's provisioned PostgreSQL database is not used. Connect a MySQL-compatible service through `DB_URL`, `DB_USER`, and `DB_PASSWORD`.
+- Run the SQL setup scripts before using catalog, account, cart, order, or admin features.
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See `book-store-management/README.md` for the complete setup and feature guide.
