@@ -1,0 +1,139 @@
+Configure my existing Book Store Management System as a **local prototype using MySQL**.
+
+Use only:
+- Core Java
+- JDBC
+- MySQL
+- HTML
+- CSS
+- Maven
+
+Do NOT use Spring Boot, Hibernate, JPA, JSP, Servlets, React, Node.js, SQLite, or any cloud database.
+
+Use Java's built-in `com.sun.net.httpserver.HttpServer` for the web server.
+
+## MySQL Configuration
+
+The application must connect to a MySQL database running locally on my computer:
+
+```text
+DB_URL=jdbc:mysql://localhost:3306/bookstore_db
+DB_USER=root
+DB_PASSWORD=YOUR_MYSQL_PASSWORD
+```
+
+Read these values from environment variables. Do not hard-code the password.
+
+Create `DatabaseConnection.java` using JDBC and `DriverManager`.
+
+## Database
+
+Create:
+
+```text
+bookstore_db
+```
+
+with these tables:
+
+```text
+users
+categories
+books
+cart
+cart_items
+orders
+order_items
+payments
+```
+
+Create:
+
+```text
+database/schema.sql
+database/sample_data.sql
+```
+
+Include appropriate primary keys, foreign keys, UNIQUE constraints, NOT NULL constraints and indexes.
+
+Insert sample data including:
+- 1 admin
+- 5 customers
+- 8 categories
+- 20 books
+
+## Features
+
+Customer:
+- Register/login/logout
+- Browse books
+- Search books
+- Filter by category
+- View book details
+- Add/update/remove cart items
+- Checkout
+- Simulated payment
+- Place orders
+- View order history
+
+Admin:
+- Login
+- Dashboard
+- Add/edit/delete books
+- Manage categories
+- View customers
+- Manage inventory
+- View orders
+- Update order status
+- View sales
+- Identify low-stock books
+
+## Architecture
+
+Use:
+
+```text
+HTML/CSS
+   ↓
+Java HttpServer
+   ↓
+Handlers
+   ↓
+Service Layer
+   ↓
+DAO Layer
+   ↓
+JDBC
+   ↓
+MySQL
+```
+
+Create model, DAO, service, handler and utility packages.
+
+Use `PreparedStatement` for all SQL queries.
+
+Use JDBC transactions for checkout:
+
+```text
+Check stock
+→ Create order
+→ Create order items
+→ Reduce stock
+→ Create payment
+→ Clear cart
+→ COMMIT
+```
+
+If anything fails, use `ROLLBACK`.
+
+## Important
+
+This is a **local project**, so document how to run it on Windows with MySQL and make the application available at:
+
+```text
+http://localhost:8080
+```
+
+Do not replace MySQL with SQLite or another database.
+
+Make the complete application functional, not just a UI mockup.
